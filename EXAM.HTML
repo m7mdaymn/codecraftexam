@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Programming Quiz (50 Questions)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .section {
+            margin-bottom: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        .question p {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .options label {
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+        }
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #result {
+            text-align: center;
+            font-size: 18px;
+            margin-top: 20px;
+            display: none;
+        }
+        #result.correct {
+            color: green;
+        }
+        #result.incorrect {
+            color: red;
+        }
+        .feedback {
+            margin-top: 10px;
+            color: #333;
+            font-size: 14px;
+        }
+        .correct-answer {
+            color: green;
+        }
+        .incorrect-answer {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>C++ Programming Quiz (50 Questions)</h1>
+    
+    <!-- Multiple Choice Section -->
+    <div class="section">
+        <h2>Multiple Choice Questions</h2>
+        <div id="mcq">
+            <!-- Questions will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- True or False Section -->
+    <div class="section">
+        <h2>True or False Questions</h2>
+        <div id="tf">
+            <!-- Questions will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <button onclick="submitQuiz()">Submit Quiz</button>
+    <div id="result"></div>
+
+    <script>
+        const mcQuestions = [
+            {
+                question: "Which step comes first in the Program Development Life Cycle?",
+                options: ["Maintenance", "Coding", "Analyze the problem", "Execution"],
+                answer: "Analyze the problem"
+            },
+            {
+                question: "What is the role of the preprocessor in a C++ program?",
+                options: ["Executes the program", "Processes directives starting with #", "Links object code", "Loads program into memory"],
+                answer: "Processes directives starting with #"
+            },
+            {
+                question: "Which component converts high-level C++ code to machine language?",
+                options: ["Linker", "Loader", "Compiler", "Editor"],
+                answer: "Compiler"
+            },
+            {
+                question: "What does a byte consist of?",
+                options: ["4 bits", "8 bits", "16 bits", "32 bits"],
+                answer: "8 bits"
+            },
+            {
+                question: "Which language uses mnemonic instructions like LOAD and MULT?",
+                options: ["Machine language", "Assembly language", "C++", "Java"],
+                answer: "Assembly language"
+            },
+            {
+                question: "Which header file is needed to use 'cout' in C++?",
+                options: ["<string>", "<fstream>", "<iostream>", "<cmath>"],
+                answer: "<iostream>"
+            },
+            {
+                question: "What symbol is used for single-line comments in C++?",
+                options: ["/* */", "//", "#", "--"],
+                answer: "//"
+            },
+            {
+                question: "What is the size of a 'char' data type in C++?",
+                options: ["1 byte", "2 bytes", "4 bytes", "8 bytes"],
+                answer: "1 byte"
+            },
+            {
+                question: "Which data type is used to store true or false values?",
+                options: ["int", "float", "bool", "char"],
+                answer: "bool"
+            },
+            {
+                question: "What is the result of the expression 6 + 4 * 2?",
+                options: ["14", "20", "10", "16"],
+                answer: "14"
+            },
+            {
+                question: "Which operator performs division in C++?",
+                options: ["%", "/", "*", "+"],
+                answer: "/"
+            },
+            {
+                question: "What is the output of 'int x = 10; x += 5;'?",
+                options: ["10", "15", "5", "20"],
+                answer: "15"
+            },
+            {
+                question: "Which relational operator checks if two values are equal?",
+                options: ["!=", "==", ">", "<"],
+                answer: "=="
+            },
+            {
+                question: "What does the 'if' statement do in C++?",
+                options: ["Repeats a block of code", "Chooses between alternatives", "Declares variables", "Handles input"],
+                answer: "Chooses between alternatives"
+            },
+            {
+                question: "What is the result of '10 % 3' in C++?",
+                options: ["3", "1", "0", "2"],
+                answer: "1"
+            },
+            {
+                question: "Which statement is used to exit a switch case?",
+                options: ["continue", "break", "return", "exit"],
+                answer: "break"
+            },
+            {
+                question: "What is the formula for the perimeter of a triangle with sides a, b, c?",
+                options: ["a * b * c", "a + b + c", "a * (b + c)", "a / b / c"],
+                answer: "a + b + c"
+            },
+            {
+                question: "Which loop is guaranteed to execute at least once?",
+                options: ["for", "while", "do-while", "if"],
+                answer: "do-while"
+            },
+            {
+                question: "What does 'cin >> x' do in C++?",
+                options: ["Prints x to the screen", "Reads input into x", "Declares x", "Increments x"],
+                answer: "Reads input into x"
+            },
+            {
+                question: "Which escape sequence is used for a new line?",
+                options: ["\\t", "\\n", "\\r", "\\b"],
+                answer: "\\n"
+            },
+            {
+                question: "What is the result of 'int x = 7; x++;'?",
+                options: ["6", "7", "8", "9"],
+                answer: "8"
+            },
+            {
+                question: "Which operator combines two conditions to return true if both are true?",
+                options: ["||", "&&", "!=", "=="],
+                answer: "&&"
+            },
+            {
+                question: "What is the syntax for declaring an integer variable named 'num'?",
+                options: ["int num;", "num int;", "integer num;", "int = num;"],
+                answer: "int num;"
+            },
+            {
+                question: "What is the output of 'float x = 5 / 2;'?",
+                options: ["2.0", "2.5", "2", "3.0"],
+                answer: "2.0"
+            },
+            {
+                question: "Which loop specifies initialization, condition, and increment in one line?",
+                options: ["while", "do-while", "for", "switch"],
+                answer: "for"
+            }
+        ];
+
+        const tfQuestions = [
+            {
+                question: "Programming is the process of solving problems using a computer.",
+                answer: true
+            },
+            {
+                question: "The compiler ensures a C++ program is free of logical errors.",
+                answer: false
+            },
+            {
+                question: "A bit is a single binary digit, either 0 or 1.",
+                answer: true
+            },
+            {
+                question: "The 'float' data type has a precision of about 15 digits.",
+                answer: false
+            },
+            {
+                question: "Variables must be declared before use in C++.",
+                answer: true
+            },
+            {
+                question: "The 'switch' statement can evaluate floating-point expressions.",
+                answer: false
+            },
+            {
+                question: "The '++x' (pre-increment) operator increments x after its value is used.",
+                answer: false
+            },
+            {
+                question: "An 'if-else if' statement can test multiple conditions sequentially.",
+                answer: true
+            },
+            {
+                question: "A 'for' loop requires all three parts (initialization, condition, increment) to be specified.",
+                answer: false
+            },
+            {
+                question: "Multiple-line comments in C++ use /* */.",
+                answer: true
+            },
+            {
+                question: "The 'cout' object is used to read input from the user.",
+                answer: false
+            },
+            {
+                question: "The 'else' part of an if-else statement is mandatory.",
+                answer: false
+            },
+            {
+                question: "A variable can be named 'int' in C++.",
+                answer: false
+            },
+            {
+                question: "The 'while' loop checks its condition before executing the loop body.",
+                answer: true
+            },
+            {
+                question: "The expression '5 * 3 + 2' evaluates to 17.",
+                answer: true
+            },
+            {
+                question: "The 'unsigned' data type can store negative numbers.",
+                answer: false
+            },
+            {
+                question: "The modulus operator (%) returns the remainder of a division.",
+                answer: true
+            },
+            {
+                question: "The 'break' statement can be used in a while loop to exit it.",
+                answer: true
+            },
+            {
+                question: "A C++ program must include 'using namespace std;' to use 'cout'.",
+                answer: true
+            },
+            {
+                question: "The result of 'int x = 10 / 4;' is 2.",
+                answer: true
+            },
+            {
+                question: "The 'do-while' loop executes its body at least once.",
+                answer: true
+            },
+            {
+                question: "A variable name can start with a digit in C++.",
+                answer: false
+            },
+            {
+                question: "The '&&' operator returns true if either condition is true.",
+                answer: false
+            },
+            {
+                question: "Type casting can convert an int to a float for precise division.",
+                answer: true
+            },
+            {
+                question: "The 'for' loop is faster than the 'while' loop in C++.",
+                answer: false
+            }
+        ];
+
+        // Populate Multiple Choice Questions
+        const mcqContainer = document.getElementById('mcq');
+        mcQuestions.forEach((q, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+            questionDiv.innerHTML = `
+                <p>${index + 1}. ${q.question}</p>
+                <div class="options">
+                    ${q.options.map((option, i) => `
+                        <label><input type="radio" name="mcq${index}" value="${option}"> ${option}</label>
+                    `).join('')}
+                </div>
+                <div class="feedback" id="feedback-mcq${index}"></div>
+            `;
+            mcqContainer.appendChild(questionDiv);
+        });
+
+        // Populate True or False Questions
+        const tfContainer = document.getElementById('tf');
+        tfQuestions.forEach((q, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.className = 'question';
+            questionDiv.innerHTML = `
+                <p>${index + 1}. ${q.question}</p>
+                <div class="options">
+                    <label><input type="radio" name="tf${index}" value="true"> True</label>
+                    <label><input type="radio" name="tf${index}" value="false"> False</label>
+                </div>
+                <div class="feedback" id="feedback-tf${index}"></div>
+            `;
+            tfContainer.appendChild(questionDiv);
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = mcQuestions.length + tfQuestions.length;
+            const resultDiv = document.getElementById('result');
+            let allAnswered = true;
+
+            // Reset feedback
+            mcQuestions.forEach((_, index) => {
+                document.getElementById(`feedback-mcq${index}`).textContent = '';
+                document.getElementById(`feedback-mcq${index}`).className = 'feedback';
+            });
+            tfQuestions.forEach((_, index) => {
+                document.getElementById(`feedback-tf${index}`).textContent = '';
+                document.getElementById(`feedback-tf${index}`).className = 'feedback';
+            });
+
+            // Check Multiple Choice Answers
+            mcQuestions.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="mcq${index}"]:checked`);
+                const feedbackDiv = document.getElementById(`feedback-mcq${index}`);
+                if (!selected) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = 'Please select an answer.';
+                    feedbackDiv.className = 'feedback incorrect-answer';
+                    return;
+                }
+                if (selected.value === q.answer) {
+                    score++;
+                    feedbackDiv.textContent = 'Correct!';
+                    feedbackDiv.className = 'feedback correct-answer';
+                } else {
+                    feedbackDiv.textContent = `Incorrect. The correct answer is: ${q.answer}`;
+                    feedbackDiv.className = 'feedback incorrect-answer';
+                }
+            });
+
+            // Check True or False Answers
+            tfQuestions.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="tf${index}"]:checked`);
+                const feedbackDiv = document.getElementById(`feedback-tf${index}`);
+                if (!selected) {
+                    allAnswered = false;
+                    feedbackDiv.textContent = 'Please select an answer.';
+                    feedbackDiv.className = 'feedback incorrect-answer';
+                    return;
+                }
+                if (selected.value === String(q.answer)) {
+                    score++;
+                    feedbackDiv.textContent = 'Correct!';
+                    feedbackDiv.className = 'feedback correct-answer';
+                } else {
+                    feedbackDiv.textContent = `Incorrect. The correct answer is: ${q.answer}`;
+                    feedbackDiv.className = 'feedback incorrect-answer';
+                }
+            });
+
+            // Display Result
+            resultDiv.style.display = 'block';
+            if (!allAnswered) {
+                resultDiv.textContent = 'Please answer all questions.';
+                resultDiv.className = 'incorrect';
+            } else {
+                const percentage = ((score / totalQuestions) * 100).toFixed(2);
+                resultDiv.textContent = `Your Score: ${score} out of ${totalQuestions} (${percentage}%)`;
+                resultDiv.className = score === totalQuestions ? 'correct' : 'incorrect';
+            }
+        }
+    </script>
+</body>
+</html>
